@@ -1,3 +1,18 @@
+# Graywolf 0.14.14-c.14 for Linux ARM64 and x86_64
+
+Retains all thirteen pinned c.13 feature heads and adds fork draft PR #12,
+APRS-IS peer identity in the status API. `server` remains the configured pool
+address; optional `server_name` and `remote_addr` describe the current verified
+session. Identity clears on disconnect/shutdown and refreshes on reconnect.
+Missing advertised names remain absent. No extra connection or DNS lookup is made.
+PacketRover can use the new fields with a configured-address fallback for older builds.
+
+Both application and modem use version `0.14.14-c.14` and the same source commit.
+The workflow validates/builds both ARM64 and AMD64 artifacts before publishing this
+fork test release as Latest. No station settings are changed by preparing the build.
+Real-pool installed-station acceptance is pending; the standalone fork PR remains
+draft until validation is reviewed. This is not an official upstream release.
+
 # Graywolf 0.14.14-c.13 for Linux ARM64 and x86_64
 
 Retains the complete c.12 combined feature set and corrects the channel column

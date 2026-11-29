@@ -17,13 +17,14 @@ Base: upstream/main `bde16a1752ef96e8907aea9dc18c698e3e96a9d7`.
 | #687 native 1200-baud FX.25 | bfd3df7405183e06502976e1527c9194e93ee1b7 |
 | #685 Signal Light/Dark themes, responsive Dashboard and complete timestamps | e2edbc0359ce009d83b229d53def6c73d63e8d61 |
 | #686 edge-assisted packet-log resizing and pinned desktop navigation | 02550a3f7d3a94629bc01375cecab9086ecc2939 |
-| Fork #7 native station-wide T# telemetry | cd74081a20bc169a90b16f6fc863be6700f89e26 |
+| Upstream #690 native station-wide T# telemetry | cd74081a20bc169a90b16f6fc863be6700f89e26 |
 | Upstream #657 preserve repeated RF path markers | 0883688836bf852ae166b16382ef239bbbe499c2 |
 | Upstream #617 beacon comment-command UI | 90e7cda3ce987d7fd8ca1dee6c4a5fc7bd100160 |
 | TX playback completion fix; separate validation branch | 96a6b97e0055555a7cadb143802be8564a040dc1 |
+| Fork #12 APRS-IS advertised server and connected peer status | 7a093bd84b1540e11ee1204af266d2454da45b37 |
 
 This retains the same twelve selected changes: nine upstream PRs from this fork,
-native telemetry in fork draft #7, and selected upstream PRs #657 and #617.
+native telemetry submitted as upstream #690, and selected upstream PRs #657 and #617.
 A thirteenth pinned head adds the separately maintained TX playback-completion
 fix, now submitted independently as upstream PR #689. The
 `ci/tracker-fresh-gps` test branch and `fix/digipeater-inherit-first-save`
@@ -231,3 +232,10 @@ The integration retains both FX.25 encoding presentation and the new telemetry
 channel-label helper. Local web tests, API type checking and the production build
 are run before submission; the existing release workflow validates both Linux
 architectures before publication. Installed channel-column acceptance is pending.
+
+## c.14 peer status
+
+A fourteenth pinned head adds fork draft #12: current APRS-IS advertised node and
+connected peer IP:port, with disconnect clearing and reconnect refresh. All prior
+thirteen feature heads remain unchanged. The standalone branch is based directly
+on upstream main; installed-station validation is pending before upstream submission.

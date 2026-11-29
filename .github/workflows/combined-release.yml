@@ -31,7 +31,7 @@ jobs:
           git config user.name samwathegreat
           git config user.email samwathegreat@users.noreply.github.com
           heads=$(sed -nE 's/.*\| ([0-9a-f]{40}) \|/\1/p' docs/combined-testing.md)
-          test "$(printf '%s\n' "$heads" | wc -l)" -eq 13
+          test "$(printf '%s\n' "$heads" | wc -l)" -eq 14
           while read -r head; do
             if ! git merge-base --is-ancestor "$head" HEAD; then
               git fetch origin "$head"
