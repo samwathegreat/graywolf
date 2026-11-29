@@ -1,3 +1,18 @@
+# Graywolf 0.14.14-c.15 for Linux ARM64 and x86_64
+
+Retains the complete c.14 feature set and adds the current APRS-IS node and peer
+to Graywolf's own iGate page. The advertised node appears prominently, followed
+by labeled configured pool, connected peer IP:port and connection time. Missing
+optional fields fall back to the configured address. Disconnected or unavailable
+status suppresses stale node/peer details. Long and IPv6 addresses wrap.
+
+Both application and modem use version `0.14.14-c.15` and the same source commit.
+The existing workflow validates both Linux architectures before publishing this
+fork combined testing release as Latest. No station settings, RF permissions,
+audio gains, DSP or polling behavior are changed. The standalone UI tests and
+production build passed; installed Graywolf UI acceptance remains pending before
+upstream submission of fork draft PR #12. This is not an official upstream release.
+
 # Graywolf 0.14.14-c.14 for Linux ARM64 and x86_64
 
 Retains all thirteen pinned c.13 feature heads and adds fork draft PR #12,

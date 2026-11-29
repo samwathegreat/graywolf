@@ -21,7 +21,7 @@ Base: upstream/main `bde16a1752ef96e8907aea9dc18c698e3e96a9d7`.
 | Upstream #657 preserve repeated RF path markers | 0883688836bf852ae166b16382ef239bbbe499c2 |
 | Upstream #617 beacon comment-command UI | 90e7cda3ce987d7fd8ca1dee6c4a5fc7bd100160 |
 | TX playback completion fix; separate validation branch | 96a6b97e0055555a7cadb143802be8564a040dc1 |
-| Fork #12 APRS-IS advertised server and connected peer status | 7a093bd84b1540e11ee1204af266d2454da45b37 |
+| Fork #12 APRS-IS advertised server and connected peer status | 2c2b3d4465599dfea56afdd89220e0c27d0fc797 |
 
 This retains the same twelve selected changes: nine upstream PRs from this fork,
 native telemetry submitted as upstream #690, and selected upstream PRs #657 and #617.
@@ -97,7 +97,7 @@ schema. Protobuf regeneration must reproduce the merged IPC schema.
 ## Fork release
 
 `INTEGRATION_VERSION` selects a distinct combined-test version, now using the
-short form `0.14.14-c.12` instead of `0.14.14-combined.9`. The upstream
+short form `0.14.14-c.15` instead of `0.14.14-combined.9`. The upstream
 VERSION and in-app release-note history are not bumped. The embedded note
 parser accepts only stable x.y.z entries; combined-test notes instead ship in
 RELEASE_NOTES.md and on the fork release. Both binaries are stamped with
@@ -239,3 +239,17 @@ A fourteenth pinned head adds fork draft #12: current APRS-IS advertised node an
 connected peer IP:port, with disconnect clearing and reconnect refresh. All prior
 thirteen feature heads remain unchanged. The standalone branch is based directly
 on upstream main; installed-station validation is pending before upstream submission.
+
+## c.15 iGate peer display
+
+Retains every c.14 feature and advances only fork draft #12 to include the native
+iGate page display. The advertised node is prominent; configured pool, current
+peer and connection time have separate labels. Missing optional fields are omitted,
+and disconnect/unavailable status hides stale session identity. Long identifiers
+and IPv6 addresses wrap naturally. No polling, audio, RF routing or settings change.
+
+The standalone UI update passed all 550 web tests, including actual Svelte markup
+rendering and escaping checks, API type checking and the production build. The
+operator confirmed c.14 API display in PacketRover; native Graywolf display and
+real-session disconnect/reconnect acceptance remain pending. The existing release
+workflow validates the combined source on ARM64 and AMD64 before publication.
